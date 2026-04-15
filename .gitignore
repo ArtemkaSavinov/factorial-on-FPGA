@@ -1,0 +1,22 @@
+# Vivado generated files
+/vivado_project/
+/.Xil/
+*.jou
+*.log
+*.str
+
+# Common generated directories
+*.cache/
+*.gen/
+*.runs/
+*.sim/
+*.ip_user_files/
+*.hw/
+*.srcs/
+
+# Temporary files
+*~
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
