@@ -4,11 +4,13 @@ module PS2_Manager (
     input clk,
     input PS2_dat,
     input PS2_clk,
-    
+    input reset,
+
     output reg R_O,
     output [3:0] out,
     output [1:0] flags
 );
+
 // Состояние ожидания установки сигнала готовности пакета данных
 parameter WAIT_ONE = 0;
 // Состояние ожидания сброса сигнала готовности пакета данных
@@ -27,7 +29,12 @@ end
 
 always@(posedge clk)
 begin
-    case(state)
+    if (reset) begin
+        state <= WAIT_ONE;
+        R_O <= 0;
+    end
+    else begin
+        case(state)
         WAIT_ONE: begin
             if (PS2_R_O) begin
                 if (!PS2_ERROR) begin
@@ -48,11 +55,13 @@ begin
                 state <= WAIT_ONE;
         end
     endcase
+    end
+    
 end
 // Приём одного пакета
 PS2 ps2(
  .clk(clk),
- .PS2_clk(PS2_clk), .PS2_dat(PS2_dat),
+ .PS2_clk(PS2_clk), .PS2_dat(PS2_dat), .reset(reset),
  .out(PS2_out), .R_O(PS2_R_O),
  .ERROR(PS2_ERROR)
 );

@@ -3,11 +3,11 @@ set_property -dict { PACKAGE_PIN E3 IOSTANDARD LVCMOS33 } [get_ports { CLK }]; #
 create_clock -add -name sys_clk_pin -period 10.00 -waveform {0 5} [get_ports { CLK }];
 
 ## PS/2
-set_property -dict { PACKAGE_PIN F4 IOSTANDARD LVCMOS33 PULLUP true } [get_ports { PS2_CLK }]
-set_property -dict { PACKAGE_PIN B2 IOSTANDARD LVCMOS33 PULLUP true } [get_ports { PS2_DAT }]
+set_property -dict { PACKAGE_PIN F4 IOSTANDARD LVCMOS33 PULLUP true } [get_ports { PS2_clk }]
+set_property -dict { PACKAGE_PIN B2 IOSTANDARD LVCMOS33 PULLUP true } [get_ports { PS2_dat }]
 
 ## Reset button
-#set_property -dict { PACKAGE_PIN N17 IOSTANDARD LVCMOS33 } [get_ports { RESET_BTN }]
+set_property -dict { PACKAGE_PIN N17 IOSTANDARD LVCMOS33 } [get_ports { RESET }]
 
 ## 7 segment display
 set_property -dict {IOSTANDARD LVCMOS33 PACKAGE_PIN T10} [get_ports { SEG[0] }]
